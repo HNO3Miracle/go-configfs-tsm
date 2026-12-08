@@ -122,7 +122,7 @@ func TestGetRtmrDigestAndExtendDigest(t *testing.T) {
 		t.Fatalf("GetDigest(%d) failed: %v", rtmrIndex, err)
 	}
 	if !bytes.Equal(digest1.Digest, initRtmrValue) {
-		t.Fatalf("rtmr%q does not have the all-zero initial value %q", rtmrIndex, digest1.Digest)
+		t.Fatalf("rtmr%d does not have the all-zero initial value %q", rtmrIndex, digest1.Digest)
 	}
 	// ExtendDigest
 	err = ExtendDigest(client, rtmrIndex, sha384Hash[:])
@@ -135,6 +135,6 @@ func TestGetRtmrDigestAndExtendDigest(t *testing.T) {
 		t.Fatalf("GetDigest(%d) failed: %v", rtmrIndex, err)
 	}
 	if !bytes.Equal(digest2.Digest, extendRtmrValue) {
-		t.Fatalf("rtmr%q does not match the expected value: got %q, want %q", rtmrIndex, digest2.Digest, extendRtmrValue)
+		t.Fatalf("rtmr%d does not match the expected value: got %q, want %q", rtmrIndex, digest2.Digest, extendRtmrValue)
 	}
 }
